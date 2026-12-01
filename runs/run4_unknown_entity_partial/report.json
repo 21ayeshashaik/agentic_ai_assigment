@@ -1,0 +1,113 @@
+{
+  "goal": "Compare the population of Atlantis and France",
+  "status": "partial",
+  "answer": [
+    "France: population ≈ 68.00 million  (\"68 million\")"
+  ],
+  "assumptions": [
+    "Figures come from the lead text of each entity's Wikipedia article (not an authoritative statistical source; years may differ)."
+  ],
+  "warnings": [
+    "Data came from the SIMULATED offline backend (approximate demo figures), not live sources.",
+    "Could not produce: population of Atlantis, ratio, difference (upstream failures)."
+  ],
+  "sources": [
+    "simulated://wikipedia/France"
+  ],
+  "plan": [
+    {
+      "id": "s1",
+      "tool": "web_search",
+      "rationale": "Get a concise source text about Atlantis that states its population.",
+      "depends_on": [],
+      "status": "failed",
+      "attempts": 3,
+      "repairs": 2,
+      "error": "result has no 'population' figure (title=None, 0 chars)"
+    },
+    {
+      "id": "s2",
+      "tool": "web_search",
+      "rationale": "Get a concise source text about France that states its population.",
+      "depends_on": [],
+      "status": "ok",
+      "attempts": 1,
+      "repairs": 0,
+      "error": null
+    },
+    {
+      "id": "s3",
+      "tool": "extract_figure",
+      "rationale": "Turn the prose about Atlantis into a number.",
+      "depends_on": [
+        "s1"
+      ],
+      "status": "skipped",
+      "attempts": 0,
+      "repairs": 0,
+      "error": "upstream step(s) s1 did not succeed"
+    },
+    {
+      "id": "s4",
+      "tool": "extract_figure",
+      "rationale": "Turn the prose about France into a number.",
+      "depends_on": [
+        "s2"
+      ],
+      "status": "ok",
+      "attempts": 1,
+      "repairs": 0,
+      "error": null
+    },
+    {
+      "id": "s5",
+      "tool": "calculator",
+      "rationale": "Compute the ratio Atlantis/France.",
+      "depends_on": [
+        "s3",
+        "s4"
+      ],
+      "status": "skipped",
+      "attempts": 0,
+      "repairs": 0,
+      "error": "upstream step(s) s3 did not succeed"
+    },
+    {
+      "id": "s6",
+      "tool": "calculator",
+      "rationale": "Compute the absolute difference Atlantis - France.",
+      "depends_on": [
+        "s3",
+        "s4"
+      ],
+      "status": "skipped",
+      "attempts": 0,
+      "repairs": 0,
+      "error": "upstream step(s) s3 did not succeed"
+    },
+    {
+      "id": "s7",
+      "tool": "python_exec",
+      "rationale": "Independently re-compute the ratio with a different tool to cross-check s5.",
+      "depends_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "status": "skipped",
+      "attempts": 0,
+      "repairs": 0,
+      "error": "upstream step(s) s3, s5 did not succeed"
+    }
+  ],
+  "stats": {
+    "tool_calls": 5,
+    "retries": 0,
+    "repairs": 2,
+    "validation_failures": 3
+  },
+  "duration_s": 0.001,
+  "planner": "heuristic",
+  "data_source": "simulated",
+  "injected_faults": []
+}

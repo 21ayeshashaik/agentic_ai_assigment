@@ -1,0 +1,3 @@
+{"t": 0.0, "kind": "goal", "step": "", "msg": "Tell me something interesting about countries"}
+{"t": 0.0, "kind": "clarify", "step": "", "msg": "I can compare two named things on a numeric metric, e.g. 'Compare the population of Japan and Germany'. Which two entities (and which metric) do you mean?"}
+{"t": 0.0, "kind": "final", "step": "", "msg": "status=needs_clarification"}

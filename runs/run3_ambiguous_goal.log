@@ -1,0 +1,12 @@
+[  0.00s] GOAL     Tell me something interesting about countries
+[  0.00s] CLARIFY  I can compare two named things on a numeric metric, e.g. 'Compare the population of Japan and Germany'. Which two entities (and which metric) do you mean?
+[  0.00s] FINAL    status=needs_clarification
+
+======================================================================
+# Agent report
+**Goal:** Tell me something interesting about countries
+**Status:** `needs_clarification`  ·  data source: n/a  ·  0.0s
+
+## Clarification needed
+I can compare two named things on a numeric metric, e.g. 'Compare the population of Japan and Germany'. Which two entities (and which metric) do you mean?
+

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 640" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<defs>
+<marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#334155"/></marker>
+<style>.b{fill:#f8fafc;stroke:#334155;stroke-width:1.5;rx:8}.t{fill:#0f172a}.s{fill:#475569;font-size:11px}.h{font-weight:700}.l{stroke:#334155;stroke-width:1.5;fill:none;marker-end:url(#a)}.d{stroke-dasharray:5 4}.k{fill:#eef2ff}.g{fill:#ecfdf5}.r{fill:#fef2f2}.y{fill:#fffbeb}</style>
+</defs>
+<rect width="980" height="640" fill="#fff"/>
+<text x="490" y="28" text-anchor="middle" class="t h" font-size="18">Agent architecture &amp; control flow</text>
+
+<rect class="b" x="30" y="60" width="150" height="56"/><text x="105" y="84" text-anchor="middle" class="t h">User goal (CLI)</text><text x="105" y="102" text-anchor="middle" class="s">natural language</text>
+
+<rect class="b k" x="250" y="52" width="230" height="72"/><text x="365" y="76" text-anchor="middle" class="t h">Planner</text>
+<text x="365" y="94" text-anchor="middle" class="s">HeuristicPlanner | LLMPlanner (opt.)</text><text x="365" y="109" text-anchor="middle" class="s">validates plan; LLM failure → heuristic</text>
+
+<rect class="b y" x="550" y="52" width="190" height="72"/><text x="645" y="76" text-anchor="middle" class="t h">Plan (visible trace)</text>
+<text x="645" y="94" text-anchor="middle" class="s">steps: tool, args ${sN.key},</text><text x="645" y="109" text-anchor="middle" class="s">rationale, deps, expectation</text>
+
+<rect class="b r" x="790" y="52" width="165" height="72"/><text x="872" y="76" text-anchor="middle" class="t h">Clarification</text>
+<text x="872" y="94" text-anchor="middle" class="s">ambiguous goal → ask,</text><text x="872" y="109" text-anchor="middle" class="s">don't guess (exit 2)</text>
+
+<path class="l" d="M180 88 H250"/><path class="l" d="M480 88 H550"/><path class="l d" d="M480 64 C 600 30, 740 30, 790 60"/>
+
+<rect x="30" y="160" width="920" height="330" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="6 4" rx="10"/>
+<text x="46" y="182" class="t h">Executor (Agent.run) — for each step in order</text>
+<path class="l" d="M645 124 V160"/>
+
+<rect class="b" x="50" y="200" width="150" height="56"/><text x="125" y="223" text-anchor="middle" class="t h">Deps ok?</text><text x="125" y="241" text-anchor="middle" class="s">no → SKIP (degrade)</text>
+<rect class="b" x="240" y="200" width="150" height="56"/><text x="315" y="223" text-anchor="middle" class="t h">Resolve ${refs}</text><text x="315" y="241" text-anchor="middle" class="s">typed substitution</text>
+<rect class="b" x="430" y="200" width="170" height="56"/><text x="515" y="223" text-anchor="middle" class="t h">Call tool + schema check</text><text x="515" y="241" text-anchor="middle" class="s">required keys present?</text>
+<rect class="b g" x="650" y="200" width="150" height="56"/><text x="725" y="223" text-anchor="middle" class="t h">Validate semantics</text><text x="725" y="241" text-anchor="middle" class="s">figure present? x-check?</text>
+<rect class="b g" x="830" y="200" width="100" height="56"/><text x="880" y="223" text-anchor="middle" class="t h">Store result</text><text x="880" y="241" text-anchor="middle" class="s">ctx[sN]</text>
+<path class="l" d="M200 228 H240"/><path class="l" d="M390 228 H430"/><path class="l" d="M600 228 H650"/><path class="l" d="M800 228 H830"/>
+
+<rect class="b r" x="460" y="300" width="140" height="74"/><text x="530" y="322" text-anchor="middle" class="t h">Transient error?</text>
+<text x="530" y="340" text-anchor="middle" class="s">timeout / 5xx / malformed</text><text x="530" y="354" text-anchor="middle" class="s">retry, backoff ×3</text>
+<path class="l d" d="M570 256 V300"/><path class="l d" d="M490 300 V258"/><text x="484" y="284" text-anchor="end" class="s">retry</text>
+<path class="l" d="M440 256 V410"/><text x="434" y="400" text-anchor="end" class="s">tool call</text>
+
+<rect class="b r" x="650" y="300" width="280" height="90"/><text x="790" y="322" text-anchor="middle" class="t h">Repair (≤2 per step)</text>
+<text x="790" y="342" text-anchor="middle" class="s">web_search: summary → full article → rewrite query</text>
+<text x="790" y="358" text-anchor="middle" class="s">calculator down → python_exec fallback</text>
+<text x="790" y="374" text-anchor="middle" class="s">no strategy left → FAIL step, skip dependents</text>
+<path class="l d" d="M725 256 V300"/><path class="l d" d="M600 337 H650"/>
+<path class="l d" d="M815 300 V190 H315 V200"/><text x="600" y="184" text-anchor="middle" class="s">repair patches tool/args → resolve and call again</text>
+
+<rect class="b" x="50" y="410" width="880" height="60"/>
+<text x="490" y="432" text-anchor="middle" class="t h">Tools (registry; each returns a dict or raises Transient/PermanentToolError)</text>
+<text x="490" y="452" text-anchor="middle" class="s">web_search (Wikipedia live | simulated)  ·  extract_figure  ·  calculator (AST whitelist)  ·  python_exec (isolated, timeout)  ·  file_read (workspace-jailed)</text>
+<text x="490" y="466" text-anchor="middle" class="s">FaultInjector wraps any tool: timeout | empty | malformed | error  (--inject TOOL:MODE:N)</text>
+
+
+<rect class="b y" x="30" y="520" width="280" height="90"/><text x="170" y="544" text-anchor="middle" class="t h">Trace (JSONL + live echo)</text>
+<text x="170" y="564" text-anchor="middle" class="s">goal · plan · call · error · retry · invalid</text><text x="170" y="580" text-anchor="middle" class="s">repair · ok · skip · fail · final</text>
+<rect class="b g" x="350" y="520" width="580" height="90"/><text x="640" y="544" text-anchor="middle" class="t h">Report builder → report.json + report.md</text>
+<text x="640" y="564" text-anchor="middle" class="s">status: success | partial | failed | needs_clarification · answer parts only from verified steps</text>
+<text x="640" y="580" text-anchor="middle" class="s">assumptions · warnings (simulated data, recovered steps, non-independent check) · sources · stats</text>
+<path class="l" d="M640 490 V520"/><path class="l" d="M310 565 H350"/>
+</svg>

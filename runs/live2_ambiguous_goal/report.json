@@ -1,0 +1,18 @@
+{
+  "goal": "Tell me something interesting",
+  "status": "needs_clarification",
+  "question": "I can compare two named things on a numeric metric, e.g. 'Compare the population of Japan and Germany'. Which two entities (and which metric) do you mean?",
+  "answer": [],
+  "plan": [],
+  "assumptions": [],
+  "warnings": [],
+  "stats": {
+    "tool_calls": 0,
+    "retries": 0,
+    "repairs": 0,
+    "validation_failures": 0
+  },
+  "duration_s": 0.0,
+  "data_source": "n/a",
+  "injected_faults": []
+}

@@ -1,0 +1,117 @@
+{
+  "goal": "Compare the population of Japan and Germany",
+  "status": "success",
+  "answer": [
+    "Japan: population ≈ 124.00 million  (\"124 million\")",
+    "Germany: population ≈ 84.00 million  (\"84 million\")",
+    "Japan has ≈ 1.476× the population of Germany.",
+    "Difference (Japan − Germany) ≈ 40.00 million."
+  ],
+  "assumptions": [
+    "Figures come from the lead text of each entity's Wikipedia article (not an authoritative statistical source; years may differ)."
+  ],
+  "warnings": [
+    "Data came from the SIMULATED offline backend (approximate demo figures), not live sources.",
+    "s2 recovered after 1 repair(s) / 2 attempt(s)."
+  ],
+  "sources": [
+    "simulated://wikipedia/Germany",
+    "simulated://wikipedia/Japan"
+  ],
+  "plan": [
+    {
+      "id": "s1",
+      "tool": "web_search",
+      "rationale": "Get a concise source text about Japan that states its population.",
+      "depends_on": [],
+      "status": "ok",
+      "attempts": 1,
+      "repairs": 0,
+      "error": null
+    },
+    {
+      "id": "s2",
+      "tool": "web_search",
+      "rationale": "Get a concise source text about Germany that states its population.",
+      "depends_on": [],
+      "status": "recovered",
+      "attempts": 2,
+      "repairs": 1,
+      "error": null
+    },
+    {
+      "id": "s3",
+      "tool": "extract_figure",
+      "rationale": "Turn the prose about Japan into a number.",
+      "depends_on": [
+        "s1"
+      ],
+      "status": "ok",
+      "attempts": 1,
+      "repairs": 0,
+      "error": null
+    },
+    {
+      "id": "s4",
+      "tool": "extract_figure",
+      "rationale": "Turn the prose about Germany into a number.",
+      "depends_on": [
+        "s2"
+      ],
+      "status": "ok",
+      "attempts": 1,
+      "repairs": 0,
+      "error": null
+    },
+    {
+      "id": "s5",
+      "tool": "calculator",
+      "rationale": "Compute the ratio Japan/Germany.",
+      "depends_on": [
+        "s3",
+        "s4"
+      ],
+      "status": "ok",
+      "attempts": 1,
+      "repairs": 0,
+      "error": null
+    },
+    {
+      "id": "s6",
+      "tool": "calculator",
+      "rationale": "Compute the absolute difference Japan - Germany.",
+      "depends_on": [
+        "s3",
+        "s4"
+      ],
+      "status": "ok",
+      "attempts": 1,
+      "repairs": 0,
+      "error": null
+    },
+    {
+      "id": "s7",
+      "tool": "python_exec",
+      "rationale": "Independently re-compute the ratio with a different tool to cross-check s5.",
+      "depends_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "status": "ok",
+      "attempts": 1,
+      "repairs": 0,
+      "error": null
+    }
+  ],
+  "stats": {
+    "tool_calls": 8,
+    "retries": 0,
+    "repairs": 1,
+    "validation_failures": 1
+  },
+  "duration_s": 0.017,
+  "planner": "heuristic",
+  "data_source": "simulated",
+  "injected_faults": []
+}
